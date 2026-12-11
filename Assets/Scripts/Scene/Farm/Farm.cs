@@ -1,33 +1,18 @@
-using System.Collections.Generic;
-using Town.Map;
-using UnityEngine;
-using VContainer;
-using VContainer.Unity;
+﻿using UnityEngine;
 
 namespace Town.Placement
 {
+    [ExecuteAlways, RequireComponent(typeof(GridPlacement))]
     public sealed class Farm : MonoBehaviour
     {
-        [SerializeField] private FarmPlot plotPrefab;
-        private readonly Dictionary<Vector2Int, FarmPlot> plots = new();
-        private IObjectResolver resolver;
-        public IReadOnlyDictionary<Vector2Int, FarmPlot> Plots => plots;
+        private static readonly Vector2Int size = new(6, 6);
+        private const int BaseFoodYield = 8;
 
-        [Inject]
-        public void Construct(IObjectResolver resolver)
-        {
-            this.resolver = resolver;
-        }
+        public GridPlacement Placement => GetComponent<GridPlacement>();
+        public int FoodYield => BaseFoodYield;
 
-        public bool TryCultivateAt(Vector2Int position, out FarmPlot plot)
-        {
-            plot = null;
-            if (!plotPrefab || resolver == null || (plots.TryGetValue(position, out var existing) && existing)) return false;
+        private void OnEnable() => Placement.SetSize(size);
 
-            plot = resolver.Instantiate(plotPrefab, transform);
-            plot.SetGridPosition(position);
-            plots[position] = plot;
-            return true;
-        }
+        public RectInt.PositionEnumerator GetOccupiedCells() => Placement.GetOccupiedCells();
     }
 }

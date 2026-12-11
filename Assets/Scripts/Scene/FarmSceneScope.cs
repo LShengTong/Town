@@ -1,4 +1,3 @@
-using Town.Characters;
 using Town.Map;
 using Town.Placement;
 using VContainer;
@@ -11,10 +10,13 @@ namespace Town
         protected override void Configure(IContainerBuilder builder)
         {
             builder.RegisterComponentInHierarchy<GridMap>();
-            builder.RegisterComponentInHierarchy<GameClock>();
-            builder.RegisterComponentInHierarchy<House>();
-            builder.RegisterComponentInHierarchy<Farm>();
-            builder.RegisterComponentInHierarchy<Character>();
+            builder.RegisterComponentInHierarchy<Player>();
+            builder.RegisterComponentInHierarchy<PersonRegistry>();
+            builder.RegisterComponentInHierarchy<ResearchInstitute>();
+            builder.RegisterComponentInHierarchy<DayProcessor>();
+            builder.RegisterComponentInHierarchy<PlayerDisplay>();
+            builder.RegisterComponentInHierarchy<DayDisplay>();
+            builder.RegisterComponentInHierarchy<PersonDisplay>();
         }
     }
 }

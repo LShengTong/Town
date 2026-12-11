@@ -13,7 +13,8 @@ namespace Town.Editor
             var placement = (GridPlacement)target;
             serializedObject.Update();
             EditorGUILayout.PropertyField(serializedObject.FindProperty("origin"), new GUIContent("Grid Position"));
-            using (new EditorGUI.DisabledScope(placement.GetComponent<MapCell>() || placement.GetComponent<FarmPlot>()))
+            using (new EditorGUI.DisabledScope(placement.GetComponent<MapCell>() || placement.GetComponent<Farm>() ||
+                placement.GetComponent<House>() || placement.GetComponent<ResearchInstitute>()))
                 EditorGUILayout.PropertyField(serializedObject.FindProperty("size"));
             if (!serializedObject.ApplyModifiedProperties()) return;
             Undo.RecordObject(placement.transform, "Apply Grid Placement");

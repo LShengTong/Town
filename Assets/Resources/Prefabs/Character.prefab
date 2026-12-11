@@ -1699,7 +1699,6 @@ GameObject:
   - component: {fileID: 2376787167615708626}
   - component: {fileID: 9167940169982047381}
   - component: {fileID: 630028441}
-  - component: {fileID: 630028442}
   m_Layer: 0
   m_Name: Character
   m_TagString: Untagged
@@ -1953,20 +1952,3 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0c857cb44d40c824a9b2f2caab8c9514, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Town.Characters.Character
---- !u!114 &630028442
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 7813880062526838751}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: f0038c16c34866b4f9e25c9c0dc0f7e6, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Unity.Behavior::Unity.Behavior.BehaviorGraphAgent
-  m_Graph: {fileID: 3914385596531429642, guid: 2f53e6575a954127a0c7e310e7e0eaf3, type: 2}
-  m_BlackboardVariableOverridesList: []
-  m_OriginalGraph: {fileID: 3914385596531429642, guid: 2f53e6575a954127a0c7e310e7e0eaf3, type: 2}
-  m_IsInitialised: 0
-  m_IsStarted: 0
